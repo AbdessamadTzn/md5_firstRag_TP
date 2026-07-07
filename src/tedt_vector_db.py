@@ -1,12 +1,12 @@
 # scripts/test_db.py
-from config import COLLECTION_NAME, CHROMA_DB_PATH, LLM_MODEL
+from src.config import COLLECTION_NAME, CHROMA_DB_PATH, EMBEDDING_MODEL
 import chromadb
 from sentence_transformers import SentenceTransformer
 
 client = chromadb.PersistentClient(path=CHROMA_DB_PATH)
 collection = client.get_collection(name=COLLECTION_NAME)
 
-model = SentenceTransformer(LLM_MODEL)
+model = SentenceTransformer(EMBEDDING_MODEL)
 
 questions = [
     "Quelle est la couleur du chat de Bob ?",
